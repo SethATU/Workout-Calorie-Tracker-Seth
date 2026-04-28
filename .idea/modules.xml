@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Workout-Calorie-Tracker.iml" filepath="$PROJECT_DIR$/.idea/Workout-Calorie-Tracker.iml" />
+      <module fileurl="file://$PROJECT_DIR$/WorkoutCalorieTracker/WorkoutCalorieTracker.iml" filepath="$PROJECT_DIR$/WorkoutCalorieTracker/WorkoutCalorieTracker.iml" />
     </modules>
   </component>
 </project>

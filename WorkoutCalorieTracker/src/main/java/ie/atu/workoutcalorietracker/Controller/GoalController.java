@@ -1,37 +1,62 @@
 package ie.atu.workoutcalorietracker.Controller;
 
-import ie.atu.workoutcalorietracker.Model.Goal;
-import ie.atu.workoutcalorietracker.Services.GoalService;
+import ie.atu.workoutcalorietracker.Model.Calore;
+import ie.atu.workoutcalorietracker.Model.User;
+import ie.atu.workoutcalorietracker.Services.CalorieService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/goals")
-public class GoalController {
+@RequestMapping("/calories")
+public class CalorieController {
 
-    private final GoalService goalService;
+    private final CalorieService service;
+    public CalorieController(CalorieService service) {this.service = service;}
 
-    public GoalController(GoalService goalService) {
-        this.goalService = goalService;
+    @PostMapping("/create")
+    public ResponseEntity<Calore> createCalore(
+            @Valid @RequestBody Calore calorie, @RequestParam String username, @RequestParam String password) {
+        Long id = service.loginDetails(username, password);
+        Calore newCalore = service.createCalore(calorie, id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newCalore);
     }
 
-    @PostMapping
-    public ResponseEntity<Goal> createGoal(@Valid @RequestBody Goal goal) {
-        Goal newGoal = goalService.createGoal(goal);
-        return ResponseEntity.status(HttpStatus.CREATED).body(newGoal);
+    @GetMapping("/get-all")
+    public ResponseEntity<List<Calore>> getAllCalories() {return ResponseEntity.ok(service.getAllCalores());}
+
+    @DeleteMapping("delete/{id}")
+    public ResponseEntity<?> deleteCalore(@PathVariable Long id){
+        service.getCaloreById(id);
+        service.deleteCalorie(id);
+        return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/userId/{userId}")
-    public ResponseEntity<Goal> getByUserId(@PathVariable Long userId) {
-        return ResponseEntity.ok((Goal)goalService.getGoalByUserId(userId));
+    @GetMapping("/find/{id}")
+    public ResponseEntity<Calore> getCaloreById(@PathVariable Long id){
+        return ResponseEntity.ok(service.getCaloreById(id));
     }
 
-    @GetMapping
-    public ResponseEntity<List<Goal>> getAll() {
-        return ResponseEntity.ok(goalService.getAllGoals());
+    @GetMapping("/date-created/{date}")
+    public ResponseEntity<List<Calore>> getCaloriesByDate(@PathVariable LocalDate date){
+        return ResponseEntity.ok(service.getCaloresByDate(date));
     }
+
+    @GetMapping("/item/{item}")
+    public ResponseEntity<List<Calore>> getCaloriesByItem(@PathVariable String item){
+        return ResponseEntity.ok(service.getCaloreByItem(item));
+    }
+
+    @GetMapping("/account")
+    public ResponseEntity<List<Calore>> getCaloreByUid(@RequestParam String username, String password) {
+        Long id = service.loginDetails(username, password);
+        return ResponseEntity.ok(service.getCaloreByUid(id));
+    }
+
+
+
 }

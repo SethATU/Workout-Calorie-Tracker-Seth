@@ -2,10 +2,10 @@ package ie.atu.workoutcalorietracker.Model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
@@ -14,20 +14,16 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-public class Exercise {
+public class Calore {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
 
     @Enumerated(EnumType.STRING)
-    private ExerciseName name;
+    private CalorieItem item;
 
-    @Valid
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "exercise_id")
+    private List<CalorieGoal> goals;
 
-    private List<ExerciseSet> sets;
 
 }
-

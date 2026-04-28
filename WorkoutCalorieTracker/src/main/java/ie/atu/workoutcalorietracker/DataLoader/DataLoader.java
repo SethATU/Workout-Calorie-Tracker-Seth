@@ -1,10 +1,6 @@
 package ie.atu.workoutcalorietracker.DataLoader;
 
-import ie.atu.workoutcalorietracker.Model.Exercise;
-import ie.atu.workoutcalorietracker.Model.ExerciseName;
-import ie.atu.workoutcalorietracker.Model.ExerciseSet;
 import ie.atu.workoutcalorietracker.Model.Workout;
-import ie.atu.workoutcalorietracker.repository.WorkCalRepo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
